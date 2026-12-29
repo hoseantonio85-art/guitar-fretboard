@@ -11,11 +11,44 @@ header,.brand,.selection,.head,.details{display:flex;align-items:center;justify-
 .position-section{margin-top:13px}.position-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px;font-size:12px}.position-head span{font-size:10px;color:var(--muted)}.positions{display:flex;gap:6px;overflow-x:auto;padding:3px 2px 7px;scrollbar-width:thin;scroll-snap-type:x proximity}.positions button{flex:0 0 auto;scroll-snap-align:start;min-width:76px;min-height:48px;padding:7px 10px;text-align:left}.positions button strong{display:block;font-size:12px}.positions button small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.positions button[aria-pressed=true] small{color:#c9b7f1}
 .instrument{background:linear-gradient(155deg,#25252a,#1c1c20);border:1px solid #35353c;border-radius:12px;padding:13px 12px 12px;margin-top:14px;box-shadow:0 3px 12px #0004}.head{padding:0 2px 9px}.head b{font-size:12px;font-weight:650}.head span{font-size:10px;color:#aaaab4;letter-spacing:.3px}#board svg{width:100%;height:auto;display:block}svg text{font-family:inherit}.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;font-size:10px;color:#a6a6b0;padding:9px 0 2px}.legend span{display:flex;align-items:center;gap:5px}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--mint)}.dot.other{background:var(--accent)}.dot.open{background:transparent;border:1.5px solid var(--mint)}.dot.accidental{background:#55466d;border:1px solid #75648f}.dot.natural{background:#3a3a43;border:1px solid #575762}.details{border-top:1px solid #35353b;margin-top:12px;padding:12px 2px 1px;font-size:12px}.details span{color:var(--muted)}.details b{text-align:right;font-weight:650}.hint{font-size:11px;color:#9696a0;text-align:center;line-height:1.6;margin:13px 8px 0}
 @media(min-width:800px){main{max-width:520px;padding-top:30px}}@media(max-width:350px){main{padding:16px 10px}.instrument{padding:10px 6px}.basic{gap:4px}.basic button{font-size:12px}.advanced summary{padding:10px 8px}.summary-right{gap:4px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style></head><body><main>
-<header><div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="3" width="16" height="22" rx="3"/><path d="M10 4v20M14 4v20M18 4v20M6 10h16M6 17h16"/><circle cx="14" cy="13.5" r="2.5" fill="currentColor" stroke="none"/></svg></div><div><h1>Гитарный гриф</h1><div class="sub">Ноты и аккорды</div></div></div><span class="version">v0.3</span></header>
-<nav class="tabs" aria-label="Режим"><button id="chords" aria-pressed="true">Аккорды</button><button id="notes" aria-pressed="false">Ноты</button></nav>
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style><link rel="stylesheet" href="songs.css"></head><body><main>
+<header><div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="3" width="16" height="22" rx="3"/><path d="M10 4v20M14 4v20M18 4v20M6 10h16M6 17h16"/><circle cx="14" cy="13.5" r="2.5" fill="currentColor" stroke="none"/></svg></div><div><h1>Гитарный гриф</h1><div class="sub">Ноты, аккорды и песни</div></div></div><span class="version">v0.4</span></header>
+<nav class="tabs" aria-label="Режим"><button id="chords" aria-pressed="true">Аккорды</button><button id="notes" aria-pressed="false">Ноты</button><button id="songs" aria-pressed="false">Песни</button></nav>
+<div id="fretboardView"><button id="backToSong" class="back-link" type="button" hidden>← К песне</button>
 <section aria-label="Выбор"><div class="selection"><div><div class="eyebrow" id="eyebrow">Аккорд</div><h2 id="selected" aria-live="polite">C</h2></div><div class="desc" id="desc"></div></div><div class="basic" id="basic" aria-label="Основные аккорды"></div><details class="advanced" id="advanced"><summary><span>Расширенные аккорды</span><span class="summary-right"><span id="positionSummary"></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary><div class="advanced-body"><div class="control-label">Тоника</div><div class="roots" id="roots"></div><div class="control-label">Тип аккорда</div><div class="qualities" id="qualities"></div><div id="positions" class="position-section"><div class="position-head"><b>Позиции аккорда</b><span id="positionCount"></span></div><div id="positionList" class="positions" aria-label="Позиции аккорда"></div></div></div></details><div class="roots" id="noteRoots" aria-label="Выбор ноты" hidden></div><button class="all-notes" id="allNotes" aria-pressed="false">Все ноты</button></section>
-<section class="instrument" aria-label="Гриф"><div class="head"><b>Стандартный строй</b><span>E · A · D · G · B · E</span></div><div id="board"></div><div class="legend" id="legend"></div><div class="details"><span id="detailLabel"></span><b id="detailValue"></b></div></section><p class="hint" id="hint"></p></main>
+<section class="instrument" aria-label="Гриф"><div class="head"><b>Стандартный строй</b><span>E · A · D · G · B · E</span></div><div id="board"></div><div class="legend" id="legend"></div><div class="details"><span id="detailLabel"></span><b id="detailValue"></b></div></section><p class="hint" id="hint"></p></div>
+<section id="songsView" hidden aria-label="Песни">
+  <div id="songList">
+    <div class="songs-heading"><div><h2>Песни</h2><p class="song-subtitle">Твой гитарный репертуар</p></div><button id="newSong" class="song-primary" type="button"><span aria-hidden="true">+</span> Добавить</button></div>
+    <div class="song-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="songSearch" type="search" placeholder="Название или исполнитель" aria-label="Поиск песен"></div>
+    <div id="songRows" class="song-rows"></div>
+    <div id="songEmpty" class="song-empty" hidden><div class="song-empty-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="6" width="21" height="28" rx="3"/><path d="M15 12h11M15 16h11M20 27v-6l6-2v6"/><ellipse cx="17.5" cy="27.5" rx="2.5" ry="1.7" fill="currentColor"/><ellipse cx="23.5" cy="25.5" rx="2.5" ry="1.7" fill="currentColor"/></svg></div><h3 id="emptyTitle">Пока нет песен</h3><p id="emptyText">Добавь свою первую песню или импортируй файл с аккордами.</p></div>
+    <div class="song-tools"><button id="importSongs" class="song-secondary" type="button">Импорт JSON</button><button id="exportSongs" class="song-secondary" type="button">Экспорт JSON</button><input id="songFile" type="file" accept=".json,application/json" hidden></div>
+    <p class="song-footnote">Личные песни сохраняются в этом браузере. Экспортируй их для резервной копии или переноса на другое устройство.</p>
+    <p id="songStatus" class="song-status" role="status" hidden></p>
+  </div>
+  <div id="songReader" hidden>
+    <button id="backToList" class="back-link" type="button">← Все песни</button>
+    <div class="songs-heading reader-heading"><div><h2 id="songTitle"></h2><p id="songArtist" class="song-subtitle"></p></div><button id="editSong" class="song-secondary" type="button">Редактировать</button></div>
+    <div id="songMeta" class="song-meta"></div><div id="songChordPanel" class="song-chord-panel" hidden><p>Аккорды песни</p><div id="songChords" class="song-chords"></div><small>Нажми на аккорд, чтобы увидеть аппликатуру.</small></div>
+    <div id="songBody" class="song-body"></div>
+    <div class="song-reader-actions"><button id="deleteSong" class="song-secondary song-danger" type="button">Удалить песню</button></div>
+  </div>
+  <div id="songEditor" hidden>
+    <button id="cancelSong" class="back-link" type="button">← Отмена</button>
+    <h2 id="editorTitle" class="editor-heading">Новая песня</h2>
+    <form id="songForm" class="song-form">
+      <label>Название <input id="inputTitle" required maxlength="200" placeholder="Название песни"></label>
+      <label>Исполнитель <input id="inputArtist" maxlength="160" placeholder="Имя или группа"></label>
+      <div class="song-form-grid"><label>Тональность <input id="inputKey" maxlength="24" placeholder="Например, Am"></label><label>Каподастр <input id="inputCapo" type="number" min="0" max="24" step="1" placeholder="Лад"></label></div>
+      <label>Текст и аккорды <textarea id="inputBody" rows="10" maxlength="150000" placeholder="## Куплет&#10;[Am]Текст [Dm]строки"></textarea></label>
+      <p class="song-form-hint">Укажи аккорды в квадратных скобках перед нужным словом, например [Am]. Заголовок части песни начинай с ##.</p>
+      <div class="song-form-actions"><button class="song-primary" type="submit">Сохранить песню</button><button id="cancelSongBottom" class="song-secondary" type="button">Отмена</button></div>
+      <p id="songFormError" class="song-status" role="alert" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
 <script>
 'use strict';
 const N=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],RU=['До','До♯','Ре','Ре♯','Ми','Фа','Фа♯','Соль','Соль♯','Ля','Ля♯','Си'],T=[4,9,2,7,11,4],STR=['E','A','D','G','B','E'];
@@ -57,5 +90,7 @@ el('noteRoots').addEventListener('click',e=>{const b=e.target.closest('button[da
 el('qualities').addEventListener('click',e=>{const b=e.target.closest('button[data-quality]');if(b){selectChord(root,Number(b.dataset.quality));el('qualities').children[quality].focus({preventScroll:true})}});
 el('allNotes').onclick=()=>{allNotes=true;render()};
 el('positionList').addEventListener('click',e=>{const b=e.target.closest('button[data-position]');if(b){const left=el('positionList').scrollLeft;position=Number(b.dataset.position);render();el('positionList').scrollLeft=left;el('positionList').children[position].focus({preventScroll:true})}});
-el('chords').onclick=()=>{mode='chords';render()};el('notes').onclick=()=>{mode='notes';render()};render();
-</script></body></html>
+function showFretboard(nextMode,fromSong=false){mode=nextMode;el('fretboardView').hidden=false;el('songsView').hidden=true;el('songs').setAttribute('aria-pressed','false');el('backToSong').hidden=!fromSong;render()}
+function showSongs(){el('fretboardView').hidden=true;el('songsView').hidden=false;el('chords').setAttribute('aria-pressed','false');el('notes').setAttribute('aria-pressed','false');el('songs').setAttribute('aria-pressed','true')}
+el('chords').onclick=()=>showFretboard('chords');el('notes').onclick=()=>showFretboard('notes');el('songs').onclick=()=>showSongs();el('backToSong').onclick=()=>showSongs();render();
+</script><script src="songs.js"></script></body></html>

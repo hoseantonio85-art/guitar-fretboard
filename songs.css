@@ -1,0 +1,43 @@
+/* Songbook, using the existing graphite interface tokens. */
+.songs-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 18px}
+.songs-heading h2,.editor-heading{font-size:29px;letter-spacing:-.8px;line-height:1.13;margin:0;overflow-wrap:anywhere}
+.song-subtitle{color:var(--muted);font-size:13px;margin:7px 0 0;line-height:1.4;overflow-wrap:anywhere}
+.song-primary,.song-secondary{font-size:13px;font-weight:650;min-height:42px;padding:10px 13px;border-radius:8px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.song-primary{border:1px solid #aa91e0;background:linear-gradient(145deg,#cbb6ff,#b69be9);color:#24202e;box-shadow:0 2px 6px #0005}
+.song-primary span{font-size:19px;line-height:15px}
+.song-secondary{border:1px solid #404049;background:linear-gradient(150deg,#303036,#25252b);color:#e8e7ee}
+.song-primary:hover{filter:brightness(1.05)}.song-secondary:hover{background:#36363d}
+.song-search{display:flex;min-height:44px;align-items:center;gap:9px;padding:0 12px;border:1px solid #36363d;background:#1c1c20;border-radius:9px;margin-bottom:12px;color:#9da0ab}
+.song-search svg{width:18px;height:18px;flex-shrink:0}
+.song-search input{border:0;background:transparent;color:inherit;font:inherit;font-size:13px;min-width:0;flex:1;outline:none;height:42px;color:#efeff3}
+.song-search:focus-within{border-color:var(--accent)}
+.song-rows{display:grid;gap:8px}.song-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(150deg,#26262c,#202025);border:1px solid #36363e;border-radius:10px;padding:12px;min-height:70px}
+.song-row:hover{border-color:#696075}.song-row-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:9px;background:#30293d;color:#c5b1f5;border:1px solid #493b5e}
+.song-row-icon svg{width:19px;height:19px}
+.song-row-text{min-width:0;flex:1}.song-row-title{display:block;font-size:15px;font-weight:650;overflow-wrap:anywhere;line-height:1.35}.song-row-artist{display:block;font-size:12px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.song-row-end{color:#9695a2;flex:none;font-size:18px}.song-key{font-size:11px;color:#cbb6fa;background:#30293b;border:1px solid #4d405f;padding:4px 7px;border-radius:6px;max-width:90px;overflow-wrap:anywhere}
+.song-empty{background:#1c1c20;border:1px solid #303037;border-radius:11px;min-height:232px;text-align:center;padding:32px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.song-empty-icon{width:62px;height:62px;display:grid;place-items:center;border:1px solid #45404e;background:linear-gradient(145deg,#34303e,#23222b);color:var(--accent);border-radius:16px;margin-bottom:16px}
+.song-empty-icon svg{width:40px;height:40px}.song-empty h3{margin:0;font-size:16px;letter-spacing:-.2px}.song-empty p{max-width:275px;color:var(--muted);font-size:13px;line-height:1.5;margin:8px 0 0}
+.song-tools{display:flex;gap:8px;margin-top:18px}.song-tools button{flex:1}.song-footnote,.song-form-hint{font-size:11px;color:var(--muted);line-height:1.6;margin:11px 1px 0}
+.back-link{display:inline-flex;align-items:center;padding:4px 0;min-height:35px;border:0;background:transparent;color:var(--accent);font-size:13px;font-weight:600;margin:-3px 0 13px}
+.reader-heading{align-items:flex-start;margin-bottom:13px}.reader-heading .song-secondary{flex:none}.song-meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.song-meta:empty{display:none}.song-meta span{color:#b4b3c2;font-size:12px;border:1px solid #36363e;background:#222227;padding:6px 9px;border-radius:7px}
+.song-chord-panel{margin-bottom:13px;padding:12px;background:#1c1c20;border-radius:10px;border:1px solid #33333a}
+.song-chord-panel p{font-size:12px;color:#b9b8c5;margin:0 0 8px;font-weight:600}.song-chord-panel small{display:block;margin-top:9px;font-size:11px;color:var(--muted);line-height:1.5}
+.song-chords{display:flex;gap:6px;flex-wrap:wrap}
+.chord-token{font:inherit;font-size:13px;font-weight:700;color:var(--mint);border:0;background:transparent;padding:0 2px;white-space:nowrap;line-height:1.5;text-align:left;min-width:22px}
+.chord-token:hover{text-decoration:underline}.chord-token.unavailable{color:#a7a5b0;cursor:default}
+.song-chords .chord-token{display:inline-flex;align-items:center;justify-content:center;min-height:36px;border:1px solid #485d52;border-radius:7px;padding:6px 10px;background:#24332b;min-width:40px}
+.song-chords .chord-token.unavailable{background:#29292f;border-color:#404049}
+.song-body{background:linear-gradient(155deg,#25252a,#1c1c20);border:1px solid #35353c;border-radius:12px;padding:17px 14px;min-height:120px;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.song-line{white-space:pre-wrap;min-height:1.6em;margin-bottom:5px}.song-line:last-child{margin-bottom:0}.song-line.with-chords{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:0;row-gap:7px;margin:5px 0 11px}
+.song-part{display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%;min-width:0;vertical-align:bottom}.song-part .song-lyric{white-space:pre-wrap;max-width:100%;line-height:1.55}.song-part .chord-token{font-size:14px;min-height:24px;padding-right:7px}
+.song-section-title{font-size:11px;font-weight:700;color:#9a99a7;letter-spacing:.8px;text-transform:uppercase;margin:16px 0 8px}.song-section-title:first-child{margin-top:0}
+.song-body-empty{color:var(--muted);font-size:13px;margin:0}.song-reader-actions{display:flex;justify-content:flex-end;margin-top:18px}.song-danger{color:#f2a4a4}.song-status{font-size:12px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+.editor-heading{margin-bottom:19px}.song-form{display:grid;gap:14px}.song-form label{display:grid;gap:7px;font-size:12px;font-weight:600;color:#c9c8d2;min-width:0}
+.song-form input,.song-form textarea{font:inherit;font-size:14px;font-weight:400;background:#1c1c20;border:1px solid #3b3b44;color:#efeff3;border-radius:8px;min-width:0;padding:11px 12px;width:100%;outline:none}
+.song-form input:focus,.song-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 1px #bba7f52a}.song-form textarea{resize:vertical;min-height:180px;line-height:1.6}
+.song-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.song-form-hint{margin:-6px 0 2px}.song-form-actions{display:flex;flex-wrap:wrap;gap:8px}.song-form-actions .song-primary{flex:1}
+#songFormError{color:#ffb6b6;margin:0}
+@media(max-width:350px){.songs-heading h2,.editor-heading{font-size:25px}.song-primary,.song-secondary{padding:9px 10px;font-size:12px}.song-body{padding:13px 10px}.tabs button{padding:9px 5px}}
+.song-secondary:disabled{opacity:.42;cursor:default}

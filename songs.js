@@ -277,9 +277,48 @@
   $('notes').addEventListener('click',stopScroll);
   $('backToSong').addEventListener('click',()=>requestAnimationFrame(()=>window.scrollTo(0,savedScroll)));
   $('songs').addEventListener('click',()=>{if(!$('songList').hidden) renderList()});
+  // Optional personal delivery. The encryption key is supplied only by the
+  // URL fragment and is never part of an HTTP request or the public catalog.
+  function decodeBase64Url(value){
+    const base=value.replace(/-/g,'+').replace(/_/g,'/');
+    const raw=atob(base+'='.repeat((4-base.length%4)%4));
+    return Uint8Array.from(raw,c=>c.charCodeAt(0));
+  }
+  async function unlockFromLink(){
+    const match=location.hash.match(/^#unlock=([a-z0-9-]{1,100})\.([A-Za-z0-9_-]{43})$/);
+    if(!match)return;
+    const [,id,secret]=match;
+    history.replaceState(null,'',location.pathname+location.search);
+    showSongs();showPane('songList');status('Открываю личную песню…');
+    try{
+      if(!globalThis.crypto?.subtle)throw new Error('В этом браузере недоступно расшифрование.');
+      const response=await fetch('private-songs/'+id+'.json',{cache:'no-cache'});
+      if(!response.ok)throw new Error('Запись пока недоступна.');
+      const pack=await response.json();
+      if(pack.version!==1||pack.alg!=='A256GCM'||pack.id!==id)throw new Error('Формат личной записи не поддерживается.');
+      const key=await crypto.subtle.importKey('raw',decodeBase64Url(secret),{name:'AES-GCM'},false,['decrypt']);
+      const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:decodeBase64Url(pack.iv),additionalData:new TextEncoder().encode(id)},key,decodeBase64Url(pack.ciphertext));
+      const incoming=parseCollection(JSON.parse(new TextDecoder().decode(plain)));
+      if(!incoming.length)throw new Error('Пустая запись.');
+      const next=[...personal];let first=null;
+      for(const s of incoming){
+        let item=next.find(p=>p.title===s.title&&p.artist===s.artist&&p.key===s.key&&p.capo===s.capo&&p.body===s.body);
+        if(!item){item={...s,id:uid()};next.unshift(item)}
+        if(!first)first=item;
+      }
+      if(!persist(next))throw new Error('Не удалось сохранить песню в памяти браузера.');
+      renderList();status('Личная песня сохранена в этом браузере.');openSong({song:first,local:true});
+    }catch(error){
+      showPane('songList');
+      status('Не удалось открыть личную песню. Открой исходную ссылку ещё раз или воспользуйся импортом. '+error.message);
+    }
+  }
+  window.addEventListener('hashchange',unlockFromLink);
+  unlockFromLink();
   renderList();
   fetch('songs.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()})
     .then(data=>{library=parseCollection(data);renderList()})
     .catch(()=>{status('Общий каталог не загрузился. Личные песни доступны в этом браузере.')});
 })();
+
 
